@@ -1,0 +1,46 @@
+
+docker -v //แสดงเวอร์ชั่น docker
+
+docker ps --all //แสดงตัวที่รันอยู่ทั้งหมด
+docker ps // แสดงรายการที่รันอยู่
+
+docker run busybox ls //
+
+docker run busybox ping google.com //ping google
+
+docker stop CONTAINER ID //หยุดรัน
+
+docker pull busybox 
+
+ocker create busybox ping google.com
+
+docker start CONTAINER ID //รัน
+
+docker rm CONTAINER ID //ลบ
+
+docker run nginx //รัน image web server
+
+docker exec -it CONTAINER ID sh // ไม่บอก
+
+docker exec -it CONTAINER ID bash // จะบอกวาไฟลือยู่ไหน
+
+cd /usr/share/nginx/html
+
+cat index.html
+
+docker run -d -p 80:80 nginx //-d จะได้ไม่ค้าง
+
+image
+docker pull wordpress //
+docker pull mysql:5.7 //
+docker pull phpmyadmin/phpmyadmin //
+
+docker network create wordpress //สร้าง
+
+
+docker run --name mysql --network wordpress -e MYSQL_ROOT_PASSWORD=1111 -e MYSQL_DATABASE=wordpress_db -e MYSQL_USER=wordpress -e MYSQL_PASSWORD=wordpress -d mysql:5.7
+ 
+docker run --name pma --network wordpress -p 8888:80 -e PMA_ARBITRARY=1 -d phpMyAdmin/phpmyadmin
+ 
+docker run -d --name wordpress --network wordpress -p 888:80 -e WORDPRESS_DB_HOST=mysql -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=wordpress -e WORDPRESS_DB_NAME=wordpress_db wordpress
+ 
